@@ -4,7 +4,7 @@ Vamos a partir del ejemplo de OTA básico. Estudia el código, y responde a las 
 
 # Cuestión
 
-    ¿Qué entradas tiene la tabla de particiones usada?
+1. ¿El ESP32 tiene un sensor de temperatura incluido?
 
     | Nombre   | Tipo | Subtipo  | Tamaño | Función                                           |
     |----------|------|----------|--------|---------------------------------------------------|
@@ -16,12 +16,12 @@ Vamos a partir del ejemplo de OTA básico. Estudia el código, y responde a las 
     | ota_1    | app  | ota_1    | 1 MB   | Segunda partición para actualizaciones.           |
     | nvs_key  | data | nvs_keys | 0x1000 | Almacena claves de cifrado de NVS.                |
 
-    ¿Cómo se llama el fichero de certificado que se incluirá en el binario?
+2. ¿Cómo se llama el fichero de certificado que se incluirá en el binario?
     El fichero se llama ca_cert.pem.
 
     Contiene el certificado digital que utiliza el ESP32 para verificar la identidad del servidor HTTPS al que se conecta para descargar la nueva versión del firmware.
     
-    ¿Cómo y dónde se indica que se debe incluir el certificado?
+3. ¿Cómo y dónde se indica que se debe incluir el certificado?
     Se indica en el archivo CMakeLists.txt, dentro del directorio main del proyecto.
 
     Se utiliza la directiva:
@@ -32,7 +32,8 @@ Vamos a partir del ejemplo de OTA básico. Estudia el código, y responde a las 
                   esp_netif mbedtls nvs_flash esp_wifi esp_psram
     EMBED_TXTFILES "${project_dir}/main/certs/ca_cert.pem")
 
-    ¿Qué es el símbolo server_cert_pem_start?
+4. ¿Qué es el símbolo server_cert_pem_start?
+
     Es un símbolo externo que representa la dirección de memoria donde comienza el certificado PEM incorporado en el binario.
 
     Se declara de la siguiente manera:
@@ -48,11 +49,11 @@ Vamos a partir del ejemplo de OTA básico. Estudia el código, y responde a las 
     
 # Tareas
 
-    Hacer funcionar el ejemplo conectando a un servidor que estará ejecutando en el equipo del profesor en un servidor montado por vosotros mismos. Se usará el certificado proporcionado en el Git (o generado por vosotros) y la red WiFi creada en el laboratorio. Se proporcionaraán los credenciales de la WiFi y la IP del servidor durante el laboratorio.
-    Alterar un byte del fichero del certificado y probar nuevamente.
-    Seguir los pasos del ejemplo para crear vuestro propio servidor HTTPS y certificado y probad de nuevo.
+Hacer funcionar el ejemplo conectando a un servidor que estará ejecutando en el equipo del profesor en un servidor montado por vosotros mismos. Se usará el certificado proporcionado en el Git (o generado por vosotros) y la red WiFi creada en el laboratorio. Se proporcionaraán los credenciales de la WiFi y la IP del servidor durante el laboratorio.
+Alterar un byte del fichero del certificado y probar nuevamente.
+Seguir los pasos del ejemplo para crear vuestro propio servidor HTTPS y certificado y probad de nuevo.
 
-    Para configurar nuestro servidor HTTPS utilizamos OpenSSL, una herramienta que permite generar claves criptográficas y certificados digitales.
+Para configurar nuestro servidor HTTPS utilizamos OpenSSL, una herramienta que permite generar claves criptográficas y certificados digitales.
 
 En primer lugar, generamos una clave privada RSA de 2048 bits. Posteriormente, creamos un certificado autofirmado utilizando el algoritmo SHA-256, con una validez de 365 días y asociándolo a la dirección IP del servidor (192.168.1.140).
 
@@ -68,9 +69,9 @@ Finalmente, comprobamos la validez del certificado y verificamos la conexión me
 
 </div>
 
-Certificado de confianza localizado en :
+Certificado de confianza localizado en :  
 estefany@estefany-Dell:~/practica_7_aniot/simple_ota_example/main/certs$ ls -l
-total 4
+total 4  
 -rw-rw-r-- 1 estefany estefany 1123 Dec 30 00:50 ca_cert.pem
 
 <div align="center">
