@@ -70,7 +70,7 @@ Finalmente, comprobamos la validez del certificado y verificamos la conexión me
 </div>
 
 Certificado de confianza localizado en :  
-estefany@estefany-Dell:~/practica_7_aniot/simple_ota_example/main/certs$ ls -l
+estefany@estefany-Dell:~/practica_7_aniot/simple_ota_example/main/certs$ ls -l  
 total 4  
 -rw-rw-r-- 1 estefany estefany 1123 Dec 30 00:50 ca_cert.pem
 
