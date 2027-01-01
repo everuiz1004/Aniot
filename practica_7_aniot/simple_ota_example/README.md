@@ -133,15 +133,15 @@ server.serve_forever()
 *Configuración del cliente para la descarga del firnware*
 </div>
 
-para la ejecución exitosa de OTA vamos a cambiar el codigo en el CMakeLists.txt principal de simple_ota_example como se indica en el codigo 
+Para la ejecución exitosa de OTA vamos a cambiar el codigo en el CMakeLists.txt principal de simple_ota_example como se indica en el codigo 
 ```python
 project(simple_ota_example VERSION 2)
 ```
-EN las imagenes a continuación se puede observar:
-Validación del certificado	
-Descarga del firmware	
-Escritura en partición OTA	
-Finalización de OTA	
+En las imagenes a continuación se puede observar:  
+Validación del certificado  
+Descarga del firmware  
+Escritura en partición OTA  
+Finalización de OTA	  
 Reinicio del ESP32	
 
 <div align="center">
@@ -162,14 +162,15 @@ Integraremos OTA en la aplicación que hemos ido desarrollando a lo largo de est
 
 ### Tareas
 
-La Siguiente tarea se realizo con la placa ESP32C3
+La Siguiente tarea se realizó con la placa ESP32C3
 
 La aplicación inicial corresponderá con una aplicación similar a la de prácticas anteriores: una lectura periódica del sensor de temperatura. Se añadirá la siguiente funcionalidad:
 
-    Cuando se reciba un evento externo (la pulsación de un botón) la aplicación se conectará al servidor HTTPS predefinido y se bajará la nueva imagen.
-### Validaciòn 1
+Cuando se reciba un evento externo (la pulsación de un botón) la aplicación se conectará al servidor HTTPS predefinido y se bajará la nueva imagen.  
 
-    Se trabaja con el código donde el botón boot es el evento externo para muestra, no se tiene una imagn nueva es por esta razon que nos imprime no hay versión superior
+### Validaciòn 1  
+
+Se trabaja con el código donde el botón boot es el evento externo para muestra, no se tiene una imagn nueva es por esta razon que nos imprime no hay versión superior
 
 <div align="center">
 
@@ -183,23 +184,20 @@ La aplicación inicial corresponderá con una aplicación similar a la de práct
 
 ![img9](img/img9.png)
 
-</div>
-
-    Se desarrollará una función de auto-diagnóstico (self-test) que permita decidir si la nueva imagen se comporta de forma correcta.
-    se valida con la funcion solicitada la cual verifica la operación de medira la temperatura y que no exista algun error
+</div>  
+Se desarrollará una función de auto-diagnóstico (self-test) que permita decidir si la nueva imagen se comporta de forma correcta.  
+Se valida con la función solicitada la cual verifica la operación de medir la temperatura y que no exista algun error
 
 <div align="center">
 
 ![img10](img/img10.png)
 
-</div>
-
-    Se utilizará la opción de rollback para indicar si la nueva imagen se elige para futuros arranques o se marca como inválida.
-    Activar el rollback
-
-    ejecutar este comando para cambiar de placa a la ESP32C3 
-    cd ~/practica_7_aniot/simple_ota_example
-    idf.py set-target esp32c3
+</div>  
+Se utilizará la opción de rollback para indicar si la nueva imagen se elige para futuros arranques o se marca como inválida.  
+Activar el rollback  
+Ejecutar este comando para cambiar de placa a la ESP32C3   
+cd ~/practica_7_aniot/simple_ota_example  
+idf.py set-target esp32c3
 
 <div align="center">
 
