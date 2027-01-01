@@ -65,7 +65,7 @@ Finalmente, comprobamos la validez del certificado y verificamos la conexión me
 
 ![img1](img/img1.png)
 
-*Imagen 1 conexión del servidor https y su puerto *
+*Imagen 1 conexión del servidor https y su puerto*
 
 </div>
 
